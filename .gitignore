@@ -1,0 +1,37 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Firebase credentials
+**/*firebase-adminsdk*.json
+**/serviceAccountKey.json
+**/*serviceAccount*.json
+
+# Local project metadata and upload progress
+attraction_image_metadata.json
+attraction_image_progress.json
+cloudinary_upload_progress.json
+
+# Local diagnostic files
+backend/startup-error.txt
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
+
+# Backend build output
+target/
+
+# IDE files
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

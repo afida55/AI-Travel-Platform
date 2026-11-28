@@ -1,0 +1,308 @@
+
+.my-itineraries-page {
+  --wanderly-green: #193c31;
+  --wanderly-green-light: #285643;
+  --wanderly-gold: #bd9b58;
+  --wanderly-ivory: #faf9f5;
+  --wanderly-text: #24382f;
+  --wanderly-muted: #778078;
+
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  min-height: 70vh;
+  color: var(--wanderly-text);
+  background: var(--wanderly-ivory);
+}
+
+/* Header */
+.my-itineraries-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.my-itineraries-header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  color: var(--wanderly-green);
+  font-weight: 700;
+}
+
+.my-itineraries-header p {
+  color: var(--wanderly-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Itinerary list */
+.itinerary-list {
+  display: grid;
+  gap: 20px;
+}
+
+.itinerary-card {
+  padding: 24px;
+  border: 1px solid #e7e2d6;
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 4px 14px rgba(25, 60, 49, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.itinerary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(25, 60, 49, 0.1);
+}
+
+.itinerary-card h2 {
+  margin: 0 0 10px;
+  color: var(--wanderly-green);
+  font-size: 21px;
+}
+
+.itinerary-card-info p {
+  color: #657168;
+  line-height: 1.7;
+}
+
+/* Trip information tags */
+.itinerary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.itinerary-meta span {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #edf2ec;
+  color: var(--wanderly-green);
+  border: 1px solid #dce6dc;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.itinerary-card small {
+  color: var(--wanderly-muted);
+}
+
+/* Itinerary buttons */
+.itinerary-refresh,
+.itinerary-view-button,
+.my-itineraries-page button:not(.travel-map-place) {
+  border: 1px solid var(--wanderly-green);
+  border-radius: 8px;
+  padding: 11px 18px;
+  background: var(--wanderly-green);
+  color: #fffdf6;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.itinerary-refresh:hover,
+.itinerary-view-button:hover,
+.my-itineraries-page button:not(.travel-map-place):hover {
+  background: var(--wanderly-green-light);
+  border-color: var(--wanderly-green-light);
+  transform: translateY(-1px);
+}
+
+/* Empty state */
+.itinerary-empty {
+  padding: 50px 20px;
+  text-align: center;
+  background: #fffdf8;
+  border: 1px solid #e7e2d6;
+  border-radius: 14px;
+}
+
+.itinerary-empty h2 {
+  color: var(--wanderly-green);
+}
+
+.itinerary-empty p {
+  color: var(--wanderly-muted);
+}
+
+/* Loading and status */
+.itinerary-status {
+  text-align: center;
+  padding: 50px;
+  color: var(--wanderly-green);
+}
+
+.itinerary-error {
+  color: #a94438;
+}
+
+/* Saved itinerary details */
+.itinerary-details {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e7e2d6;
+}
+
+.itinerary-details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 18px;
+  background: #f0eee5;
+  color: var(--wanderly-text);
+  border: 1px solid #e7e2d6;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Add to Cart button */
+.itinerary-add-cart-button {
+  margin-top: 12px;
+  padding: 11px 20px;
+  border: 1px solid #193c31;
+  border-radius: 8px;
+  background: #193c31;
+  color: #fffdf6;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.itinerary-add-cart-button:hover {
+  background: #285643;
+  transform: translateY(-2px);
+}
+
+.itinerary-add-cart-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   TRAVEL MAP - ITINERARY PAGE OVERRIDES
+   Keep attraction cards independent from
+   the general itinerary button styling.
+========================================= */
+
+.my-itineraries-page .travel-map-place {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 9px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #183c32;
+
+  text-align: left;
+  font-weight: normal;
+  cursor: pointer;
+
+  box-shadow: none;
+  transform: none;
+
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.my-itineraries-page .travel-map-place:hover {
+  border-color: #c99b45;
+  background: #f7f5ed;
+  color: #183c32;
+
+  box-shadow: none;
+  transform: none;
+}
+
+.my-itineraries-page .travel-map-place.active {
+  border-color: #c99b45;
+  background: #f5efe2;
+  color: #183c32;
+
+  box-shadow: 0 4px 12px rgba(24, 60, 50, 0.08);
+}
+
+.my-itineraries-page .travel-map-place.active:hover {
+  background: #f5efe2;
+  color: #183c32;
+}
+
+/* Attraction thumbnail */
+.my-itineraries-page .attraction-thumbnail {
+  width: 76px;
+  height: 70px;
+  min-width: 76px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Attraction card text */
+.my-itineraries-page .travel-map-place-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.my-itineraries-page .travel-map-place-info strong,
+.my-itineraries-page .travel-map-place.active .travel-map-place-info strong {
+  font-size: 13px;
+  color: #183c32;
+  line-height: 1.4;
+}
+
+.my-itineraries-page .travel-map-place-info > span,
+.my-itineraries-page .travel-map-place.active .travel-map-place-info > span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.my-itineraries-page .travel-map-place-info small,
+.my-itineraries-page .travel-map-place.active .travel-map-place-info small {
+  font-size: 10px;
+  color: #b18a3c;
+}
+
+.my-itineraries-page .travel-map-place-info .attraction-rating {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.my-itineraries-page .attraction-rating span {
+  color: #e5a832;
+  font-size: 15px;
+  margin-right: 3px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .my-itineraries-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-itineraries-page {
+    padding: 24px 16px;
+  }
+
+  .itinerary-card {
+    padding: 18px;
+  }
+
+  .my-itineraries-header h1 {
+    font-size: 25px;
+  }
+}

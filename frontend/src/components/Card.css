@@ -1,0 +1,209 @@
+
+.dc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 330px;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background-color: #294d39;
+  background-position: center;
+  background-size: cover;
+  color: #fffdf6;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dc::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 35, 26, 0.12) 0%,
+    rgba(16, 35, 26, 0.05) 30%,
+    rgba(12, 28, 20, 0.48) 58%,
+    rgba(12, 28, 20, 0.9) 100%
+  );
+  content: "";
+  transition: background 0.3s ease;
+}
+
+.dc:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(24, 45, 34, 0.17);
+}
+
+.dc:hover::before {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 35, 26, 0.08) 0%,
+    rgba(16, 35, 26, 0.1) 25%,
+    rgba(12, 28, 20, 0.55) 55%,
+    rgba(12, 28, 20, 0.94) 100%
+  );
+}
+
+.pill {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  max-width: 80%;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  background: rgba(248, 246, 240, 0.94);
+  color: #183f32;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  backdrop-filter: blur(8px);
+}
+
+.ov {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 65px;
+}
+
+.ov h3 {
+  margin: 0 0 11px;
+  color: #fffdf6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+.ov p {
+  margin: 7px 0 0;
+  color: rgba(255, 253, 246, 0.82);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ov p:last-child {
+  color: #e7ca91;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dc:focus-visible {
+  outline: 3px solid #c49a56;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .dc {
+    min-height: 300px;
+    padding: 16px;
+  }
+
+  .ov h3 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc,
+  .dc::before {
+    transition: none;
+  }
+}
+
+.card-wishlist {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #183f32;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.card-wishlist:hover {
+  transform: scale(1.08);
+  background: #ffffff;
+  color: #c65d5d;
+}
+
+.card-wishlist.saved {
+  background: #ffffff;
+  color: #c65d5d;
+}
+
+.card-wishlist.saved:hover {
+  color: #b34f4f;
+}
+
+.card-wishlist:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* Discount badge */
+
+.card-discount-badge {
+  position: absolute;
+  top: 18px;
+  right: 68px;
+  left: auto;
+  z-index: 2;
+  background: #d8ad55;
+  color: #172b24;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+
+/* Package pricing */
+.card-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.card-price strong {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.card-price > span:last-child {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+.card-original-price {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  text-decoration: line-through;
+}

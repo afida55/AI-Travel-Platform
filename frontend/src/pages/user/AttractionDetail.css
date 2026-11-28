@@ -1,0 +1,474 @@
+
+.attraction-detail {
+  max-width: 1240px;
+  margin: 30px auto 70px;
+  padding: 24px;
+  color: #26352e;
+}
+
+/* Back navigation */
+.attraction-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  color: #52745f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.attraction-back-link:hover {
+  color: #064e3b;
+}
+
+/* Main two-column layout */
+.attraction-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
+  align-items: start;
+  gap: 34px;
+}
+
+.attraction-left-column {
+  min-width: 0;
+}
+
+/* Image and wishlist heart */
+.attraction-image-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #e8eee9;
+}
+
+.attraction-detail-image,
+.attraction-detail-image-fallback {
+  width: 100%;
+  height: 440px;
+  display: block;
+  object-fit: cover;
+  border-radius: 22px;
+  background: #e8eee9;
+}
+
+.attraction-detail-image-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px;
+  text-align: center;
+  color: #365442;
+  background: linear-gradient(135deg, #e8eee9, #cbd9ce);
+}
+
+.fallback-icon {
+  font-size: 58px;
+}
+
+.fallback-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.fallback-subtitle {
+  font-size: 14px;
+  color: #718477;
+}
+
+.attraction-wishlist-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: #064e3b;
+  font-size: 29px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.attraction-wishlist-button:hover {
+  transform: scale(1.1);
+}
+
+.attraction-wishlist-button.active {
+  color: #e34b59;
+  background: #fff0f1;
+}
+
+.attraction-wishlist-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.attraction-wishlist-error {
+  margin: 10px 0 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+/* Detail content */
+.attraction-detail-content {
+  margin-top: 30px;
+}
+
+.attraction-category {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #edf4ee;
+  color: #52745f;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.attraction-detail-content h1 {
+  margin: 16px 0 10px;
+  color: #263a2e;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.attraction-rating {
+  margin: 0 0 18px;
+  color: #526b5a;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.attraction-rating span {
+  color: #e5a52b;
+}
+
+.attraction-description {
+  margin: 0 0 30px;
+  color: #68766d;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.attraction-section-title {
+  margin: 28px 0 18px;
+  color: #263a2e;
+  font-size: 22px;
+}
+
+/* Information cards */
+.attraction-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 30px;
+}
+
+.attraction-information > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 19px;
+  border: 1px solid #e6ece7;
+  border-radius: 15px;
+  background: #fbfcfa;
+}
+
+.attraction-information span {
+  color: #849087;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.attraction-information strong {
+  color: #304b39;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Ticket information */
+.attraction-ticket-info {
+  margin: 28px 0;
+  padding: 24px;
+  border-left: 4px solid #064e3b;
+  border-radius: 12px;
+  background: #f2f6f1;
+}
+
+.attraction-ticket-info h3 {
+  margin: 0 0 12px;
+  color: #304b39;
+  font-size: 19px;
+}
+
+.attraction-ticket-info p {
+  margin: 0;
+  color: #68766d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.attraction-coordinates {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f7f9f6;
+  color: #526b5a;
+}
+
+.attraction-coordinates p {
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+
+/* Booking card on right */
+.attraction-booking {
+  position: sticky;
+  top: 105px;
+  padding: 28px;
+  border: 1px solid #e4ebe5;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 35px rgba(25, 60, 39, 0.08);
+}
+
+.attraction-booking-heading > span {
+  color: #64816c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.attraction-booking-heading h2 {
+  margin: 10px 0 8px;
+  color: #183d2d;
+  font-size: 25px;
+}
+
+.attraction-booking-heading p {
+  margin: 0;
+  color: #7a887e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.attraction-booking-price {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 22px 0;
+  margin: 20px 0;
+  border-top: 1px solid #edf0ed;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.attraction-booking-price strong {
+  color: #064e3b;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.attraction-booking-price span {
+  color: #829087;
+  font-size: 13px;
+}
+
+.attraction-booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.attraction-booking-field label {
+  color: #304b39;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.attraction-booking-field input,
+.attraction-booking-field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce5dd;
+  border-radius: 10px;
+  background: #fff;
+  color: #304b39;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.attraction-booking-field input:focus,
+.attraction-booking-field select:focus {
+  border-color: #064e3b;
+  box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
+}
+
+.attraction-booking-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  margin-top: 8px;
+  border-top: 1px solid #edf0ed;
+}
+
+.attraction-booking-total span {
+  color: #526b5a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.attraction-booking-total strong {
+  color: #064e3b;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.attraction-add-cart-button,
+.attraction-view-cart-button {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #064e3b;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.attraction-add-cart-button:hover,
+.attraction-view-cart-button:hover {
+  background: #043a2c;
+  transform: translateY(-1px);
+}
+
+.attraction-add-cart-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.attraction-cart-message {
+  margin: 14px 0 0;
+  color: #064e3b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.attraction-view-cart-button {
+  margin-top: 10px;
+  background: #365442;
+}
+
+.attraction-booking-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0ed;
+  color: #829087;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.attraction-booking-note span {
+  color: #064e3b;
+  font-weight: 800;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+  .attraction-page-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .attraction-booking {
+    position: static;
+  }
+
+  .attraction-detail-image,
+  .attraction-detail-image-fallback {
+    height: 380px;
+  }
+}
+
+@media (max-width: 560px) {
+  .attraction-detail {
+    margin: 15px auto 45px;
+    padding: 15px;
+  }
+
+  .attraction-detail-image,
+  .attraction-detail-image-fallback {
+    height: 260px;
+  }
+
+  .attraction-information {
+    grid-template-columns: 1fr;
+  }
+
+  .attraction-detail-content h1 {
+    font-size: 29px;
+  }
+
+  .attraction-booking {
+    position: static;
+    top: auto;
+    align-self: start;
+    padding: 28px;
+    border: 1px solid #e4ebe5;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(25, 60, 39, 0.08);
+  }
+
+  .attraction-wishlist-button {
+    top: 13px;
+    right: 13px;
+    width: 43px;
+    height: 43px;
+    font-size: 26px;
+  }
+}
+
+/* Force the booking panel to scroll with the page */
+.attraction-page-layout {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.attraction-left-column,
+.attraction-right-column {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.attraction-booking {
+  position: static !important;
+  top: auto !important;
+  align-self: start !important;
+}

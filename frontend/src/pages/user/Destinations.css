@@ -1,0 +1,368 @@
+/* ================================
+   IMMERSIVE DESTINATION CARD
+================================ */
+
+.immersive-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  /* Maintains the tall aspect ratio from your reference */
+  aspect-ratio: 3 / 4;
+  min-height: 380px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.4s ease;
+}
+
+.immersive-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Background Image */
+.immersive-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.immersive-card:hover .immersive-card-image {
+  transform: scale(1.08);
+}
+
+/* Gradient Overlay - Crucial for text readability */
+.immersive-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* Stronger gradient at bottom to make white text pop */
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.0) 40%,
+    rgba(0, 0, 0, 0.6) 75%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+/* Top Left Badge (City Name) */
+.immersive-card-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Top Right Heart Button */
+.immersive-card-heart {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: none;
+  border-radius: 50%;
+  color: #1a1a1a;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.immersive-card-heart:hover {
+  transform: scale(1.12);
+  background: #fff;
+}
+
+.immersive-card-heart.active {
+  color: #e34b59;
+}
+
+/* Bottom Content Area */
+.immersive-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Title */
+.immersive-card-title {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.3px;
+}
+
+/* Subtitle (Tour, 2 days) */
+.immersive-card-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Price & Rating Line */
+.immersive-card-meta {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f0c76e; /* Gold color for rating/price */
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.immersive-card-meta span {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+/* Placeholder for when image fails */
+.immersive-card-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #e0e5ec 0%, #cfd8dc 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #546e7a;
+  font-weight: 600;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .immersive-card {
+    min-height: 320px;
+    border-radius: 16px;
+  }
+
+  .immersive-card-badge {
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .immersive-card-heart {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .immersive-card-content {
+    padding: 20px;
+  }
+
+  .immersive-card-title {
+    font-size: 22px;
+  }
+
+  .immersive-card-subtitle,
+  .immersive-card-meta {
+    font-size: 14px;
+  }
+}
+
+
+/* ================================
+   DESTINATION SEARCH
+================================ */
+
+.destination-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 650px;
+  margin: 30px 0 22px;
+  padding: 0 18px;
+  min-height: 54px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.destination-search:focus-within {
+  border-color: #174A35;
+  box-shadow: 0 0 0 3px rgba(23, 74, 53, 0.14);
+}
+
+.destination-search > span {
+  font-size: 25px;
+  color: #174A35;
+  line-height: 1;
+}
+
+.destination-search input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1f2937;
+  font-size: 15px;
+}
+
+.destination-search input::placeholder {
+  color: #9ca3af;
+}
+
+/* ================================
+   CATEGORY FILTERS
+================================ */
+
+.destination-category-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.destination-category-filters button {
+  padding: 10px 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 30px;
+  background: #fff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.destination-category-filters button:hover {
+  border-color: #174A35;
+  color: #174A35;
+  background: #edf3ef;
+  transform: translateY(-2px);
+}
+
+.destination-category-filters button.active {
+  background: #174A35;
+  border-color: #174A35;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(23, 74, 53, 0.22);
+}
+
+/* ================================
+   RESULTS COUNT
+================================ */
+
+.destination-results-count {
+  margin: 8px 0 22px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.destination-results-count strong {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+/* ================================
+   NO RESULTS
+================================ */
+
+.destination-no-results {
+  padding: 45px 20px;
+  text-align: center;
+  background: #f5f8f4;
+  border: 1px dashed #bdcbbb;
+  border-radius: 16px;
+}
+
+.destination-no-results p {
+  margin: 0 0 16px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.destination-no-results button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #174A35;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.destination-no-results button:hover {
+  background: #103827;
+}
+
+/* ================================
+   RESPONSIVE FILTERS
+================================ */
+
+@media (max-width: 600px) {
+  .destination-search {
+    margin-top: 22px;
+    min-height: 50px;
+  }
+
+  .destination-search input {
+    font-size: 14px;
+    height: 48px;
+  }
+
+  .destination-category-filters {
+    gap: 8px;
+  }
+
+  .destination-category-filters button {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .destination-results-count {
+    font-size: 13px;
+  }
+}

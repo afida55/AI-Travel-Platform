@@ -1,0 +1,354 @@
+/* ================================
+   GRID CONTAINER (FIXED SPACING)
+================================ */
+.attraction-grid,
+.destination-packages-section .grid {
+  display: grid;
+  /* CHANGED: Tighter gap to match compact cards */
+  gap: 16px;
+  /* Ensures columns fit the new 280px card width nicely */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+@media (max-width: 600px) {
+  .attraction-grid,
+  .destination-packages-section .grid {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================
+   PREMIUM ATTRACTION CARD (COMPACT LIGHT MINT)
+================================ */
+
+.attraction-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* CHANGED: Constrain width for compact look */
+  max-width: 280px;
+  margin: 0 auto; /* Centers card in its grid cell */
+
+  /* KEPT: Same tallness as before */
+  aspect-ratio: 4 / 5;
+  min-height: 360px;
+  max-height: 420px;
+
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #1a3c34;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(26, 60, 52, 0.08);
+  border: 1px solid rgba(26, 60, 52, 0.06);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.4s ease;
+}
+
+.attraction-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(26, 60, 52, 0.12);
+}
+
+/* Photo Area */
+.attraction-card-image-wrapper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background: #f0f7f4;
+  transition: border-color 0.3s ease;
+}
+
+.attraction-card-image-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px 20px 0 0;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.attraction-card-image-wrapper:hover::after {
+  border-color: #d4af37;
+}
+
+.attraction-card-image-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  z-index: 1;
+}
+
+.attraction-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.attraction-card-image-wrapper:hover .attraction-card-image {
+  transform: scale(1.08);
+}
+
+.attraction-card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f0f7f4 0%, #e6f0eb 100%);
+  color: #5a8f7b;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  z-index: 1;
+}
+
+/* Gradient Overlay */
+.attraction-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.0) 0%,
+    rgba(0, 0, 0, 0.0) 40%,
+    rgba(0, 0, 0, 0.6) 80%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* City Pill */
+.attraction-city-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  max-width: calc(100% - 70px);
+  overflow: hidden;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #1a3c34;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Wishlist Heart */
+.attraction-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1a3c34;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.attraction-heart:hover {
+  transform: scale(1.12);
+  background: #fff;
+}
+
+.attraction-heart.saved {
+  color: #e34b59;
+  animation: heartPop 0.4s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.attraction-heart:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* Title & Info Over Image */
+.attraction-card-heading {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+}
+
+.attraction-card-heading h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.attraction-card-heading .attraction-card-category {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.attraction-card-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-bottom: 0;
+}
+
+.attraction-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.attraction-rating span {
+  color: #d4af37 !important;
+}
+
+.attraction-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.attraction-price strong {
+  color: #d4af37;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.attraction-price span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Footer Section - Light Greenish Tint */
+.attraction-card-content {
+  flex: 0 0 auto;
+  padding: 12px 16px 16px;
+  background: #f8fbf9;
+  border-top: 2px solid rgba(26, 60, 52, 0.05);
+}
+
+.attraction-card-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #5a8f7b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.attraction-card-location span:first-child {
+  flex: 0 0 auto;
+  color: #d4af37;
+  font-size: 15px;
+}
+
+.attraction-card-location span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Action Link - No Line Above */
+.attraction-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 0;
+  color: #1a3c34;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: color 0.3s ease;
+}
+
+.attraction-card-action span:last-child {
+  color: #d4af37;
+  font-size: 16px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.attraction-card:hover .attraction-card-action {
+  color: #1a3c34;
+}
+
+.attraction-card:hover .attraction-card-action span:last-child {
+  transform: translate(4px, -3px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .attraction-card {
+    max-width: 100%; /* Full width on mobile */
+    min-height: 340px;
+    border-radius: 18px;
+  }
+
+  .attraction-card-image-wrapper {
+    border-radius: 18px 18px 0 0;
+  }
+
+  .attraction-card-heading h3 {
+    font-size: 18px;
+  }
+
+  .attraction-card-content {
+    padding: 12px 14px 14px;
+  }
+}
+
+/* Accessibility & Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .attraction-card,
+  .attraction-card-image,
+  .attraction-heart,
+  .attraction-card-action span:last-child {
+    transition: none !important;
+    animation: none !important;
+  }
+}

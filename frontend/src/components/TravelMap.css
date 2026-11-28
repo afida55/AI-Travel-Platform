@@ -1,0 +1,445 @@
+
+.travel-map-wrapper {
+  width: 100%;
+  margin: 30px 0;
+  color: #183c32;
+  font-family: inherit;
+}
+
+/* Header */
+
+.travel-map-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 0 0 22px;
+  color: #183c32;
+}
+
+.travel-map-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: #c99b45;
+}
+
+/* Search and filters */
+
+.travel-map-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.travel-map-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e3e9e3;
+  border-radius: 14px;
+  padding: 0 16px;
+  transition: 0.25s ease;
+}
+
+.travel-map-search:focus-within {
+  border-color: #c99b45;
+  box-shadow: 0 0 0 3px rgba(201, 155, 69, 0.12);
+}
+
+.travel-map-search span {
+  font-size: 23px;
+  color: #a17c37;
+}
+
+.travel-map-search input {
+  width: 100%;
+  height: 50px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #183c32;
+  background: transparent;
+}
+
+.travel-map-search input::placeholder {
+  color: #9ca9a1;
+}
+
+.travel-map-controls select {
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid #e3e9e3;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #294b40;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.travel-map-controls select:focus {
+  border-color: #c99b45;
+}
+
+/* Results count */
+
+.travel-map-count {
+  margin: 16px 0;
+  font-size: 13px;
+  color: #78877e;
+}
+
+.travel-map-count strong {
+  color: #183c32;
+  font-weight: 800;
+}
+
+/* Main layout */
+
+.travel-map-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Attraction sidebar */
+
+.travel-map-results {
+  height: 620px;
+  overflow-y: auto;
+  background: #f7f8f3;
+  border: 1px solid #e6eae1;
+  border-radius: 20px;
+  padding: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #c8d2c7 transparent;
+}
+
+.travel-map-results::-webkit-scrollbar {
+  width: 5px;
+}
+
+.travel-map-results::-webkit-scrollbar-thumb {
+  background: #c8d2c7;
+  border-radius: 10px;
+}
+
+.travel-map-results h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 16px;
+  color: #183c32;
+}
+
+/* Attraction cards */
+
+.travel-map-place {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 11px;
+  border: 1px solid #e8ece5;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.travel-map-place:hover {
+  border-color: #c99b45;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(24, 60, 50, 0.07);
+}
+
+.travel-map-place.active {
+  background: #183c32;
+  border-color: #183c32;
+  box-shadow: 0 5px 18px rgba(24, 60, 50, 0.15);
+}
+
+.travel-map-place strong {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 750;
+  color: #183c32;
+}
+
+.travel-map-place span {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #849087;
+}
+
+.travel-map-place small {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #f5efe2;
+  color: #98712e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.travel-map-place.active strong {
+  color: #ffffff;
+}
+
+.travel-map-place.active span {
+  color: #cbd8cf;
+}
+
+.travel-map-place.active small {
+  background: rgba(201, 155, 69, 0.18);
+  color: #e6c47d;
+}
+
+/* No results */
+
+.travel-map-no-results {
+  color: #78877e;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 12px 0;
+}
+
+.travel-map-no-results button {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #183c32;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.travel-map-no-results button:hover {
+  background: #285b49;
+}
+
+/* Map container */
+
+.travel-map-container {
+  min-width: 0;
+  height: 620px;
+  overflow: hidden;
+  border: 1px solid #e3e9e3;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(24, 60, 50, 0.07);
+}
+
+.travel-map {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+/* Map popup */
+
+.travel-map-popup {
+  min-width: 170px;
+  max-width: 250px;
+  padding: 5px;
+  color: #183c32;
+}
+
+.travel-map-popup strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.travel-map-popup p {
+  margin: 6px 0;
+  color: #6b7c72;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.travel-map-popup a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 13px;
+  background: #183c32;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.travel-map-popup a:hover {
+  background: #c99b45;
+  color: #183c32;
+}
+
+/* Empty state */
+
+.travel-map-empty {
+  min-height: 200px;
+  border: 1px dashed #c8d2c7;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #78877e;
+  gap: 10px;
+  text-align: center;
+  padding: 25px;
+  background: #f7f8f3;
+}
+
+.travel-map-empty p {
+  font-weight: 800;
+  color: #183c32;
+  margin: 0;
+}
+
+.travel-map-empty span {
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .travel-map-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .travel-map-results,
+  .travel-map-container {
+    height: 560px;
+  }
+}
+
+@media (max-width: 850px) {
+  .travel-map-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-map-results {
+    height: 300px;
+  }
+
+  .travel-map-container {
+    height: 480px;
+  }
+}
+
+@media (max-width: 480px) {
+  .travel-map-title {
+    font-size: 25px;
+  }
+
+  .travel-map-results {
+    padding: 13px;
+  }
+
+  .travel-map-container {
+    height: 400px;
+  }
+}
+
+.travel-map-place {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.travel-map-place:hover,
+.travel-map-place.active {
+  border-color: #c99b45;
+  background: #f7f5ed;
+}
+
+.attraction-thumbnail {
+  width: 76px;
+  height: 70px;
+  min-width: 76px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.travel-map-place-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.travel-map-place-info strong {
+  font-size: 13px;
+  color: #183c32;
+  line-height: 1.4;
+}
+
+.travel-map-place-info > span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.travel-map-place-info small {
+  font-size: 10px;
+  color: #b18a3c;
+}
+
+.travel-map-place-info .attraction-rating {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.attraction-rating span {
+  color: #e5a832;
+  font-size: 15px;
+  margin-right: 3px;
+}
+/* Make attraction ratings clearly visible */
+.attraction-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #193c31 !important;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.attraction-rating span {
+  color: #bd9b58 !important;
+}
