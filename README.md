@@ -23,12 +23,13 @@ Wanderly is an AI-powered travel planning platform designed to help users discov
 - Firebase Authentication
 
 ### Backend
-- Java 21
+- Java
 - Spring Boot
 - Spring Security
 - Spring Data JPA
 - Maven
 - JWT Authentication
+- MySQL
 
 ### Integrations
 - DeepSeek API for AI-powered travel planning
@@ -62,16 +63,16 @@ AI-Travel-Platform/
 
 ### Prerequisites
 
-- Java 21
-- Maven 3.9+
+- Java (version configured for the backend)
+- Maven
 - Node.js and npm
-- A configured database
+- MySQL
 - Required API credentials for enabled integrations
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/afida55/AI-Travel-Platform.git
 cd AI-Travel-Platform
 ```
 
@@ -99,6 +100,12 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## Accounts
+
+The admin account (`admin`) is created on first start. Set a secure password using the `ADMIN_PASSWORD` environment variable before running the application. Never use default credentials in production.
+
+Registration always creates a normal USER. Login accepts either the username or the registered email address.
 
 ## Documentation
 
