@@ -9,9 +9,9 @@ Java 25, Spring Boot 3.5, Spring Security + JWT, JPA, MySQL 8, REST API.
 4. Start: `mvn spring-boot:run` (API at http://localhost:8080). Tests: `mvn test`.
 
 ## Accounts
-The admin account (`admin`) is created on first start. Its password is `ADMIN_PASSWORD` (default `admin123`, development only).
-Registration always creates a normal USER.
-Login accepts either the username or the registered email address.
+## Accounts
+
+The admin account (`admin`) is created on first start. Set a secure password using the `ADMIN_PASSWORD` environment variable before running the application. Never use default credentials in production. Registration always creates a normal USER. Login accepts either the username or the registered email address.
 
 ## AI planner
 `POST /api/ai/plan` accepts `destination`, `days`, `budget` (yuan), optional `interests` (up to 10 strings), and optional `request`. Provider, key, base URL, and model are read by the backend from `AI_PROVIDER`, `AI_API_KEY`, `AI_BASE_URL`, and `AI_MODEL`. `ANTHROPIC_API_KEY` and `DEEPSEEK_API_KEY` are provider-specific alternatives when `AI_API_KEY` is not set; only the key for the selected provider is used. Defaults are Anthropic, `https://api.anthropic.com`, and `claude-sonnet-5`; selecting DeepSeek defaults to its Anthropic-compatible `https://api.deepseek.com/anthropic` endpoint and `deepseek-chat`.
