@@ -1,3 +1,4 @@
+
 package com.aitravel.security;
 
 import org.springframework.context.annotation.Bean;
@@ -14,58 +15,59 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
-  @Bean
-  SecurityFilterChain chain(HttpSecurity http, JwtAuthFilter jwtFilter) throws Exception {
+    @Bean
+    SecurityFilterChain chain(HttpSecurity http, JwtAuthFilter jwtFilter) throws Exception {
 
-    http
-            .csrf(c -> c.disable())
-            .cors(Customizer.withDefaults())
+        http
+                .csrf(c -> c.disable())
+                .cors(Customizer.withDefaults())
 
-            .sessionManagement(s ->
-                    s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            )
+                .sessionManagement(s ->
+                        s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
 
-            .authorizeHttpRequests(a -> a
+                .authorizeHttpRequests(a -> a
 
-                    // Public authentication and AI planning
-                    .requestMatchers("/api/auth/**").permitAll()
-                    .requestMatchers("/api/**").authenticated()
+                        // Public authentication endpoints
+                        .requestMatchers("/api/auth/**").permitAll()
 
-                    // Public GET requests
-                    .requestMatchers(
-                            HttpMethod.GET,
-                            "/api/packages/**",
-                            "/api/destinations/**",
-                            "/api/attractions/**"
-                    ).permitAll()
+                        // Admin-only endpoints
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/images/**").hasRole("ADMIN")
 
-                    // Admin-only endpoints
-                    // Admin-only endpoints
-                    .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                    .requestMatchers("/api/images/**").hasRole("ADMIN")
+                        // Public GET requests: guests can browse
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/packages",
+                                "/api/packages/**",
+                                "/api/destinations",
+                                "/api/destinations/**",
+                                "/api/attractions",
+                                "/api/attractions/**"
+                        ).permitAll()
 
-                    // All other API endpoints require authentication
-                    .requestMatchers("/api/**").authenticated()
+                        // All other API endpoints require authentication
+                        .requestMatchers("/api/**").authenticated()
 
-                    .anyRequest().permitAll()
-            )
+                        .anyRequest().permitAll()
+                )
 
-            .exceptionHandling(e ->
-                    e.authenticationEntryPoint(
-                            (req, res, ex) -> res.sendError(401)
-                    )
-            )
+                .exceptionHandling(e ->
+                        e.authenticationEntryPoint(
+                                (req, res, ex) -> res.sendError(401)
+                        )
+                )
 
-            .addFilterBefore(
-                    jwtFilter,
-                    UsernamePasswordAuthenticationFilter.class
-            );
+                .addFilterBefore(
+                        jwtFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
 
-    return http.build();
-  }
+        return http.build();
+    }
 
-  @Bean
-  PasswordEncoder passwordEncoder() {
-    return new BCryptPasswordEncoder();
-  }
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 }
